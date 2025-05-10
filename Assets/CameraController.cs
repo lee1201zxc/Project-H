@@ -11,7 +11,7 @@ public class CameraController : MonoBehaviour
     void Update()
     {
         // 스페이스바로 Y축 고정 여부 토글
-        if (Input.GetKeyDown(KeyCode.Space))
+        if (Input.GetMouseButtonDown(1))
         {
             isFreeY = !isFreeY;
         }
