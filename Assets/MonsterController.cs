@@ -1,5 +1,6 @@
 using UnityEngine;
 using System.Collections;
+using UnityEngine.SceneManagement;
 
 public class MonsterController : MonoBehaviour
 {
@@ -7,7 +8,7 @@ public class MonsterController : MonoBehaviour
     public float respawnMinTime = 3f;
     public float respawnMaxTime = 6f;
 
-    public CameraController cameraController;   // Inspector에서 연결
+    public CameraControllerTemp cameraController;   // Inspector에서 연결
     public FlashController flashController;     // Inspector에서 연결
 
     private float timer = 0f;
@@ -16,6 +17,8 @@ public class MonsterController : MonoBehaviour
     private Vector3[] activePath;   // 현재 사용하는 경로
     private bool useLeft = true;    // 왼쪽에서 오는 괴물인지
     private bool isErased = false;  // 현재 사라진 상태인지
+    private bool reachedEnd = false; // 끝까지 도달했는가
+    private float elapsedTimeAtEnd = 0f;
 
     void Start()
     {
@@ -25,7 +28,7 @@ public class MonsterController : MonoBehaviour
 
     void Update()
     {
-        if (isErased) return; // 사라진 상태면 아무것도 하지 않음
+        if (isErased) return;
 
         timer += Time.deltaTime;
 
@@ -43,7 +46,18 @@ public class MonsterController : MonoBehaviour
         {
             StartCoroutine(EraseAndRespawn());
         }
+
+        // ▶ 마지막 위치 도달 후 생존 1초 체크
+        if (reachedEnd)
+        {
+            elapsedTimeAtEnd += Time.deltaTime;
+            if (elapsedTimeAtEnd >= 1f)
+            {
+                SceneManager.LoadScene("GameOver");
+            }
+        }
     }
+
 
     void MoveToNextPoint()
     {
@@ -56,8 +70,12 @@ public class MonsterController : MonoBehaviour
         else
         {
             currentIndex = activePath.Length - 1;
+            transform.position = activePath[currentIndex];
+            reachedEnd = true;  // 마지막 위치에 도달!
+            elapsedTimeAtEnd = 0f;
         }
     }
+
 
     bool CanMoveTowardsPlayer()
     {
@@ -93,8 +111,9 @@ public class MonsterController : MonoBehaviour
     IEnumerator EraseAndRespawn()
     {
         isErased = true;
+        reachedEnd = false;
+        elapsedTimeAtEnd = 0f;
 
-        // 화면 밖으로 순간 이동 (임시 사라짐)
         transform.position = new Vector3(9999, 9999, 9999);
 
         float waitTime = Random.Range(respawnMinTime, respawnMaxTime);

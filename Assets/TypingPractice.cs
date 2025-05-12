@@ -1,6 +1,7 @@
 using UnityEngine;
 using TMPro;
 using System.Collections;
+using UnityEngine.SceneManagement;
 
 public class TypingPractice : MonoBehaviour
 {
@@ -76,11 +77,12 @@ public class TypingPractice : MonoBehaviour
             : $"Error! ({hackSuccessCount}/{hackSuccessTarget})";
 
         Color resultColor = isSuccess ? Color.green : Color.red;
+        int blinkCount = isSuccess ? 4 : 16;
 
-        StartCoroutine(ShowFeedback(resultText, resultColor, isSuccess && hackSuccessCount >= hackSuccessTarget));
+        StartCoroutine(ShowFeedback(resultText, resultColor, isSuccess && hackSuccessCount >= hackSuccessTarget, blinkCount));
     }
 
-    IEnumerator ShowFeedback(string message, Color color, bool isFinal)
+    IEnumerator ShowFeedback(string message, Color color, bool isFinal, int blinkCount)
     {
         // UI 숨김
         targetText.gameObject.SetActive(false);
@@ -90,8 +92,7 @@ public class TypingPractice : MonoBehaviour
         feedbackText.color = color;
         feedbackText.gameObject.SetActive(true);
 
-        
-        for (int i = 0; i < 16; i++) //4초간 알림
+        for (int i = 0; i < blinkCount; i++)
         {
             feedbackText.enabled = !feedbackText.enabled;
             yield return new WaitForSeconds(0.25f);
@@ -108,7 +109,7 @@ public class TypingPractice : MonoBehaviour
         if (!isFinal)
             LoadNextSentence();
         else
-            Debug.Log("최종 성공 상태입니다. 종료 처리 추가 가능.");
+            SceneManager.LoadScene("Victory"); 
     }
 
     void LoadNextSentence()
@@ -121,8 +122,8 @@ public class TypingPractice : MonoBehaviour
 
     string GenerateRandomSentence()
     {
-        const string chars = "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789.,!?;:-()[]{}";
-        int length = Random.Range(30, 50);
+        const string chars = "abcdefghijkmnopqrstuvwxyzABCDEFGHJKLMNOPQRSTUVWXYZ0123456789.,!?;:-()[]{}";
+        int length = Random.Range(20, 30);
         System.Text.StringBuilder sb = new System.Text.StringBuilder();
         for (int i = 0; i < length; i++)
         {

@@ -22,6 +22,7 @@ public class CameraController : MonoBehaviour
 
     void Update()
     {
+
         float mouseX = Input.mousePosition.x;
         float delta = mouseX - screenCenterX;
 
