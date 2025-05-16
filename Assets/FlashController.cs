@@ -37,7 +37,8 @@ public class FlashController : MonoBehaviour
 
     void Update()
     {
-        isClicking = Input.GetMouseButton(0);
+        // Ctrl 키 누르고 있는지 확인
+        isClicking = Input.GetKey(KeyCode.LeftControl) || Input.GetKey(KeyCode.RightControl);
 
         // 0 이하일 땐 모두 차단
         if (battery <= 0f)
@@ -48,8 +49,8 @@ public class FlashController : MonoBehaviour
             return;
         }
 
-        // ▶ 오른쪽 클릭 시 즉시 소모
-        if (Input.GetMouseButtonDown(1) && isSideView && flashagain == 0)
+        // ▶ Shift 키 눌렀을 때 즉시 소모
+        if (isClicking && (Input.GetKeyDown(KeyCode.LeftShift) || Input.GetKeyDown(KeyCode.RightShift)) && isSideView && flashagain == 0)
         {
             if (battery >= batteryDrainRightClick)
             {
@@ -59,7 +60,7 @@ public class FlashController : MonoBehaviour
             }
         }
 
-        // ▶ 왼쪽 클릭 유지 시 0.25초마다 소모
+        // ▶ Ctrl 키 유지 시 0.25초마다 소모
         if (isSideView && isClicking)
         {
             if (battery >= batteryDrainLeftAmount)
@@ -98,6 +99,7 @@ public class FlashController : MonoBehaviour
         UpdateFlashOverlay();
         UpdateBatteryText(); // 항상 UI 갱신
     }
+
 
     void TriggerFlashOverlay()
     {

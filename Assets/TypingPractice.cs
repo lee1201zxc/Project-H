@@ -65,9 +65,6 @@ public class TypingPractice : MonoBehaviour
         }
         else
         {
-            if (hackSuccessCount > 0)
-                hackSuccessCount--;
-
             if (audioSource != null && alertSound != null)
                 audioSource.PlayOneShot(alertSound);
         }

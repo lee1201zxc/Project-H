@@ -7,7 +7,6 @@ public class CameraControllerTemp : MonoBehaviour
     private float leftY = -100f;
     private float rightY = 100f;
     private float frontY = 0f;
-    private float backY = 180f;
 
     private float targetY = 0f;
 
@@ -33,12 +32,6 @@ public class CameraControllerTemp : MonoBehaviour
         else if (Input.GetKeyDown(KeyCode.UpArrow))
         {
             targetY = frontY;
-            isLeftLook = false;
-            isRightLook = false;
-        }
-        else if (Input.GetKeyDown(KeyCode.DownArrow))
-        {
-            targetY = backY;
             isLeftLook = false;
             isRightLook = false;
         }
