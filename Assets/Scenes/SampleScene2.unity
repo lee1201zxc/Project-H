@@ -119,33 +119,6 @@ NavMeshSettings:
     debug:
       m_Flags: 0
   m_NavMeshData: {fileID: 0}
---- !u!1 &31348900 stripped
-GameObject:
-  m_CorrespondingSourceObject: {fileID: -4379481800945407670, guid: 652a632d682d77a45a2140faa93af09c, type: 3}
-  m_PrefabInstance: {fileID: 1903409125}
-  m_PrefabAsset: {fileID: 0}
---- !u!95 &31348902
-Animator:
-  serializedVersion: 7
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 31348900}
-  m_Enabled: 1
-  m_Avatar: {fileID: 0}
-  m_Controller: {fileID: 9100000, guid: 004d89b84ede7144abaebbee0f8478c3, type: 2}
-  m_CullingMode: 0
-  m_UpdateMode: 0
-  m_ApplyRootMotion: 0
-  m_LinearVelocityBlending: 0
-  m_StabilizeFeet: 0
-  m_AnimatePhysics: 0
-  m_WarningMessage: 
-  m_HasTransformHierarchy: 1
-  m_AllowConstantClipSamplingOptimization: 1
-  m_KeepAnimatorStateOnDisable: 0
-  m_WriteDefaultValuesOnDisable: 0
 --- !u!1 &330585543
 GameObject:
   m_ObjectHideFlags: 0
@@ -1530,10 +1503,18 @@ PrefabInstance:
       propertyPath: 'm_Materials.Array.data[0]'
       value: 
       objectReference: {fileID: 2100000, guid: ca7baa67164a0ea48af4c21307eb555d, type: 2}
+    - target: {fileID: -7074060598700004361, guid: 4d2de6826a77b1344b69f4fb4b0284f3, type: 3}
+      propertyPath: m_IsActive
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: -6723656432276675875, guid: 4d2de6826a77b1344b69f4fb4b0284f3, type: 3}
       propertyPath: 'm_Materials.Array.data[0]'
       value: 
       objectReference: {fileID: 2100000, guid: 3078a6d0c1eb57d4f8ead0ac1c831514, type: 2}
+    - target: {fileID: -6100757712303484790, guid: 4d2de6826a77b1344b69f4fb4b0284f3, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: -5836552744715497169, guid: 4d2de6826a77b1344b69f4fb4b0284f3, type: 3}
       propertyPath: 'm_Materials.Array.data[0]'
       value: 
@@ -1546,6 +1527,10 @@ PrefabInstance:
       propertyPath: 'm_Materials.Array.data[0]'
       value: 
       objectReference: {fileID: 2100000, guid: 007119dd4918e9a478d18043f22980b2, type: 2}
+    - target: {fileID: -1193173335840211955, guid: 4d2de6826a77b1344b69f4fb4b0284f3, type: 3}
+      propertyPath: m_IsActive
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: -1037714389613262317, guid: 4d2de6826a77b1344b69f4fb4b0284f3, type: 3}
       propertyPath: 'm_Materials.Array.data[0]'
       value: 
@@ -2539,6 +2524,7 @@ MonoBehaviour:
   respawnMaxTime: 8
   cameraController: {fileID: 330585550}
   flashController: {fileID: 1601036737}
+  targetAnimator: {fileID: 0}
 --- !u!1 &1601036735
 GameObject:
   m_ObjectHideFlags: 0
@@ -2898,9 +2884,9 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 652a632d682d77a45a2140faa93af09c, type: 3}
       insertIndex: -1
       addedObject: {fileID: 1903409131}
-    - targetCorrespondingSourceObject: {fileID: -4379481800945407670, guid: 652a632d682d77a45a2140faa93af09c, type: 3}
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 652a632d682d77a45a2140faa93af09c, type: 3}
       insertIndex: -1
-      addedObject: {fileID: 31348902}
+      addedObject: {fileID: 1903409133}
   m_SourcePrefab: {fileID: 100100000, guid: 652a632d682d77a45a2140faa93af09c, type: 3}
 --- !u!1 &1903409126 stripped
 GameObject:
@@ -2926,10 +2912,10 @@ CapsuleCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 2
-  m_Radius: 0.5
-  m_Height: 1.28
+  m_Radius: 0.41
+  m_Height: 1.75
   m_Direction: 1
-  m_Center: {x: 0, y: 0.43, z: 0}
+  m_Center: {x: 0, y: 0.84, z: 0}
 --- !u!114 &1903409128
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -2947,6 +2933,7 @@ MonoBehaviour:
   respawnMaxTime: 8
   cameraController: {fileID: 330585550}
   flashController: {fileID: 1601036737}
+  targetAnimator: {fileID: 1903409129}
 --- !u!95 &1903409129
 Animator:
   serializedVersion: 7
@@ -2979,6 +2966,19 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 1cf94a87639f6834aaf6c9900258a217, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  target: {fileID: 330585546}
+--- !u!114 &1903409133
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1903409126}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b6c5e80e1bcbc4746806a2e3ecfeaa38, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
   target: {fileID: 330585546}

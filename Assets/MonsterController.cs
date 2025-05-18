@@ -20,6 +20,8 @@ public class MonsterController : MonoBehaviour
     private bool reachedEnd = false; // 끝까지 도달했는가
     private float elapsedTimeAtEnd = 0f;
 
+    public Animator targetAnimator; // 애니메이션 파라미터 연결
+
     void Start()
     {
         SetNewPath(); // 왼쪽/오른쪽 경로 선택 및 위치 초기화
@@ -53,7 +55,9 @@ public class MonsterController : MonoBehaviour
             elapsedTimeAtEnd += Time.deltaTime;
             if (elapsedTimeAtEnd >= 1f)
             {
+                targetAnimator.SetBool("gameOver", true); // 애니메이터에 게임오버 전달
                 SceneManager.LoadScene("GameOver");
+                targetAnimator.SetBool("gameOver", false); // 초기화
             }
         }
     }
